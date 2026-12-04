@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso y Registro - Plataforma IA Generativa y Agéntica</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/font-awesome.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ventanas.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-default">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="index.html">
+          <i class="fa fa-robot"></i> IA Generativa &amp; Agéntica
+        </a>
+      </div>
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="index.html">Catálogo Estático</a></li>
+        <li><a href="recursos_ia.jsp">Catálogo MySQL</a></li>
+        <li><a href="normativas.html">Normativas y Ética</a></li>
+        <li class="active"><a href="acceso.html">Acceso / Registro</a></li>
+        <li><a href="admin_recursos.jsp"><i class="fa fa-cog"></i> Admin CRUD</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-header" style="margin-top: 10px;">
+      <h2><i class="fa fa-user-circle"></i> Acceso y Registro de Usuarios</h2>
+      <p class="text-muted">Inicia sesión con tu cuenta o regístrate para acceder a la plataforma.</p>
+    </div>
+
+    <div id="alertaAcceso" class="alert" style="display: none;"></div>
+
+    <div class="row">
+      <!-- Iniciar sesión -->
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><strong><i class="fa fa-sign-in"></i> Iniciar sesión</strong></div>
+          <div class="panel-body">
+            <form id="formLogin" action="login_ia.jsp" method="POST">
+              <div class="form-group">
+                <label for="loginCorreo">Correo electrónico</label>
+                <input type="email" id="loginCorreo" name="correo" class="form-control" placeholder="correo@ejemplo.com" required>
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Contraseña</label>
+                <input type="password" id="loginPassword" name="password" class="form-control" placeholder="••••••••" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fa fa-sign-in"></i> Entrar
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registro de usuario -->
+      <div class="col-md-6">
+        <div class="panel panel-default">
+          <div class="panel-heading"><strong><i class="fa fa-user-plus"></i> Crear cuenta nueva</strong></div>
+          <div class="panel-body">
+            <form id="formRegistro" action="registro_ia.jsp" method="POST">
+              <div class="form-group">
+                <label for="regNombre">Nombre completo</label>
+                <input type="text" id="regNombre" name="nombre" class="form-control" placeholder="Tu nombre y apellido" required>
+              </div>
+              <div class="form-group">
+                <label for="regCorreo">Correo electrónico</label>
+                <input type="email" id="regCorreo" name="correo" class="form-control" placeholder="correo@ejemplo.com" required>
+              </div>
+              <div class="form-group">
+                <label for="regPassword">Contraseña</label>
+                <input type="password" id="regPassword" name="password" class="form-control" minlength="6" placeholder="Mínimo 6 caracteres" required>
+              </div>
+              <div class="form-group">
+                <label for="regRol">Rol en base de datos</label>
+                <select id="regRol" name="rol" class="form-control">
+                  <option value="usuario">usuario</option>
+                  <option value="administrador">administrador</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-success btn-block">
+                <i class="fa fa-check"></i> Registrarme
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script>
+    $(function () {
+      function mostrarAlerta(tipo, mensaje) {
+        $("#alertaAcceso")
+          .removeClass("alert-success alert-danger alert-warning")
+          .addClass("alert-" + tipo)
+          .html(mensaje)
+          .slideDown();
+      }
+
+      $("#formLogin").on("submit", function () {
+        var correo = $.trim($("#loginCorreo").val());
+        var pass = $.trim($("#loginPassword").val());
+        if (correo === "" || pass === "") {
+          mostrarAlerta("danger", "Completa tu correo y contraseña para iniciar sesión.");
+          return false;
+        }
+      });
+
+      $("#formRegistro").on("submit", function () {
+        var nombre = $.trim($("#regNombre").val());
+        var correo = $.trim($("#regCorreo").val());
+        var pass = $.trim($("#regPassword").val());
+        if (nombre.length < 2 || correo === "" || pass.length < 6) {
+          mostrarAlerta("warning", "Verifica que el nombre sea válido y la contraseña tenga al menos 6 caracteres.");
+          return false;
+        }
+      });
+    });
+  </script>
+</body>
+</html> 

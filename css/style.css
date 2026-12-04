@@ -1,0 +1,328 @@
+/* =========================================================
+   ESTILO NUEVO — PALETA ESPRESSO / TIERRA / NARANJA
+   ========================================================= */
+
+:root {
+  --bg-espresso: #0D0907;
+  --bg-cacao: #16100D;
+  --bg-tierra: #241A14;
+  --bg-tierra-elevado: #2E2119;
+  --borde-tierra: #463327;
+  --borde-bronce: #A6784C;
+  --texto-hueso: #F6F3EF;
+  --texto-crema: #D8C8B8;
+  --texto-suave: #A99584;
+  --naranja-ambar: #F27D0C;
+  --naranja-quemado: #E8540C;
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-espresso) !important;
+  color: var(--texto-hueso) !important;
+  font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--texto-hueso) !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+p {
+  color: var(--texto-crema);
+}
+
+a {
+  color: var(--naranja-ambar);
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+  color: #FF9A3C;
+  text-decoration: none;
+}
+
+.text-muted {
+  color: var(--texto-suave) !important;
+}
+
+/* Barra de navegación */
+.navbar-default,
+.navbar {
+  background-color: var(--bg-cacao) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--borde-tierra) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+}
+
+.navbar-default .navbar-brand {
+  color: var(--texto-hueso) !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.navbar-default .navbar-brand:hover,
+.navbar-default .navbar-brand:focus {
+  color: var(--naranja-ambar) !important;
+}
+
+.navbar-default .navbar-nav > li > a {
+  color: var(--texto-crema) !important;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus {
+  color: var(--naranja-ambar) !important;
+  background-color: transparent !important;
+  border-bottom-color: var(--naranja-ambar);
+}
+
+.navbar-default .navbar-nav > .active > a,
+.navbar-default .navbar-nav > .active > a:hover,
+.navbar-default .navbar-nav > .active > a:focus {
+  color: var(--texto-hueso) !important;
+  background-color: var(--naranja-quemado) !important;
+  border-bottom-color: var(--naranja-ambar);
+}
+
+/* Encabezado de página y Hero / Jumbotron */
+.page-header {
+  border-bottom: 1px solid var(--borde-tierra) !important;
+  padding-bottom: 14px;
+  margin-top: 24px;
+}
+
+.jumbotron,
+.well {
+  background: linear-gradient(145deg, #241A14 0%, #16100D 65%, #1F1510 100%) !important;
+  border: 1px solid var(--borde-tierra) !important;
+  border-left: 4px solid var(--naranja-ambar) !important;
+  border-radius: 10px !important;
+  color: var(--texto-hueso) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.jumbotron h1 {
+  color: var(--texto-hueso) !important;
+  font-weight: 800;
+}
+
+.jumbotron p {
+  color: var(--texto-crema) !important;
+}
+
+/* Tarjetas / Paneles */
+.panel,
+.panel-default {
+  background-color: var(--bg-cacao) !important;
+  border: 1px solid var(--borde-tierra) !important;
+  border-radius: 10px !important;
+  color: var(--texto-hueso) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.panel-default:hover {
+  border-color: var(--borde-bronce) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6);
+}
+
+.panel-default > .panel-heading {
+  background-color: var(--bg-tierra) !important;
+  border-bottom: 1px solid var(--borde-tierra) !important;
+  border-top-left-radius: 9px !important;
+  border-top-right-radius: 9px !important;
+  color: var(--texto-hueso) !important;
+  font-weight: 700;
+}
+
+.panel-default > .panel-body {
+  background-color: var(--bg-cacao) !important;
+  color: var(--texto-crema) !important;
+}
+
+.panel-default > .panel-footer {
+  background-color: #120D0B !important;
+  border-top: 1px solid var(--borde-tierra) !important;
+  border-bottom-left-radius: 9px !important;
+  border-bottom-right-radius: 9px !important;
+  color: var(--texto-crema) !important;
+}
+
+/* Botones */
+.btn {
+  border-radius: 6px !important;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary,
+.primary-btn {
+  background: linear-gradient(135deg, var(--naranja-ambar) 0%, var(--naranja-quemado) 100%) !important;
+  border: 1px solid var(--naranja-ambar) !important;
+  color: var(--texto-hueso) !important;
+  box-shadow: 0 4px 14px rgba(242, 125, 12, 0.28);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.primary-btn:hover,
+.primary-btn:focus {
+  background: linear-gradient(135deg, var(--naranja-quemado) 0%, #C84306 100%) !important;
+  border-color: #FF9A3C !important;
+  color: var(--texto-hueso) !important;
+}
+
+.btn-default {
+  background-color: var(--bg-tierra) !important;
+  border: 1px solid var(--borde-bronce) !important;
+  color: var(--texto-hueso) !important;
+}
+
+.btn-default:hover,
+.btn-default:focus,
+.btn-default:active {
+  background-color: var(--bg-tierra-elevado) !important;
+  border-color: var(--naranja-ambar) !important;
+  color: var(--texto-hueso) !important;
+}
+
+.btn-success {
+  background-color: var(--naranja-quemado) !important;
+  border-color: var(--naranja-ambar) !important;
+  color: var(--texto-hueso) !important;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  background-color: var(--naranja-ambar) !important;
+  border-color: var(--texto-hueso) !important;
+  color: var(--bg-espresso) !important;
+}
+
+/* Etiquetas */
+.label,
+.label-info,
+.label-primary {
+  background-color: var(--naranja-quemado) !important;
+  color: var(--texto-hueso) !important;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-weight: 600;
+}
+
+/* Formularios */
+.form-control,
+.input,
+select.form-control,
+textarea.form-control {
+  background-color: #120D0B !important;
+  border: 1px solid var(--borde-tierra) !important;
+  border-radius: 6px !important;
+  color: var(--texto-hueso) !important;
+}
+
+.form-control::placeholder,
+.input::placeholder {
+  color: var(--texto-suave) !important;
+}
+
+.form-control:focus,
+.input:focus {
+  border-color: var(--naranja-ambar) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(242, 125, 12, 0.22) !important;
+}
+
+/* Tablas (Panel Admin CRUD) */
+.table {
+  background-color: var(--bg-cacao) !important;
+  color: var(--texto-hueso) !important;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-bordered,
+.table-bordered > thead > tr > th,
+.table-bordered > thead > tr > td,
+.table-bordered > tbody > tr > th,
+.table-bordered > tbody > tr > td {
+  border-color: var(--borde-tierra) !important;
+}
+
+.table > thead > tr > th {
+  background-color: var(--bg-tierra) !important;
+  color: var(--texto-hueso) !important;
+  border-bottom: 2px solid var(--naranja-ambar) !important;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: rgba(36, 26, 20, 0.55) !important;
+}
+
+.table-hover > tbody > tr:hover {
+  background-color: var(--bg-tierra-elevado) !important;
+}
+/* Iconos en interfaz (Font Awesome / Glyphicons) */
+.fa,
+.glyphicon {
+  margin-right: 6px;
+}
+
+.panel-heading .fa,
+.panel-heading .glyphicon {
+  color: #F27D0C;
+}
+
+.jumbotron h1 .fa,
+.jumbotron h1 .glyphicon,
+.page-header .fa,
+.page-header .glyphicon {
+  color: #F27D0C;
+}
+
+.navbar-nav > li > a .fa,
+.navbar-nav > li > a .glyphicon {
+  color: #D8C8B8;
+  transition: color 0.2s ease;
+}
+
+.navbar-nav > li > a:hover .fa,
+.navbar-nav > li > a:hover .glyphicon,
+.navbar-nav > li.active > a .fa,
+.navbar-nav > li.active > a .glyphicon {
+  color: #FFFFFF;
+}
+
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background-color: rgba(242, 125, 12, 0.14);
+  border: 1px solid rgba(242, 125, 12, 0.45);
+  color: #F27D0C;
+  margin-right: 8px;
+}
